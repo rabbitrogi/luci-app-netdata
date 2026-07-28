@@ -1,0 +1,10 @@
+#!/bin/sh
+# 用大陆简体中文文件替换 netdata 仪表盘界面（不触碰 init.d / 配置）
+for f in dashboard_info.js main.js index.html; do
+    [ -f "/usr/share/netdata/webcn/$f" ] && \
+        mv -f "/usr/share/netdata/webcn/$f" "/usr/share/netdata/web/$f"
+done
+rmdir /usr/share/netdata/webcn 2>/dev/null
+
+rm -rf /tmp/luci-modulecache /tmp/luci-indexcache*
+exit 0

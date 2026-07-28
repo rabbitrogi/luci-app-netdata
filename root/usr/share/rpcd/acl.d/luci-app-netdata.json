@@ -1,0 +1,10 @@
+{
+	"luci-app-netdata": {
+		"description": "Grant access to Netdata dashboard page",
+		"read": {
+			"file": {
+				"/etc/netdata/netdata.conf": [ "read" ]
+			}
+		}
+	}
+}
